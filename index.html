@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Наша квартира</title>
+<meta name="claude:search" content="Трёхмерная прогулка по квартире от первого лица: прихожая, две детские, спальня, ванные, кладовая, кухня-гостиная. Можно открывать шкафы, брать и бросать вещи, кататься на самокате и велосипеде, включать свет, ёлку, телевизор и приставку. Реалистичный свет, зеркала, кошка и крыса. Игра-симулятор квартиры в браузере.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{--bg:#15110d;--ink:#fbf3e6;--oak:#d9a868;--glass:rgba(24,18,13,.78)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--oak);outline-offset:2px}[hidden]{display:none!important}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,6vw,72px);background:linear-gradient(180deg,rgba(21,17,13,.15) 0,rgba(21,17,13,.55) 55%,rgba(21,17,13,.95));transition:background .6s}
+#load:not(.ready){background:var(--bg)}
+#load h1{font-size:clamp(44px,9vw,104px);line-height:.95;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+#load p{max-width:34em;margin:0 0 26px;font-size:18px}
+#track{height:4px;background:rgba(251,243,230,.18);border-radius:2px;max-width:420px;overflow:hidden}#bar{height:100%;width:0;background:var(--oak);transition:width .2s}
+#st{min-height:1.5em;margin-top:8px;font-size:15px;opacity:.85}.ready #track,.ready #st:empty{display:none}
+#go{align-self:flex-start;background:var(--oak);color:#23170a;font-weight:700;font-size:20px;padding:15px 34px;border-radius:10px}
+#ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}.play #ui{opacity:1}
+#x{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
+#acts{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:auto}
+#acts button{background:var(--glass);border-radius:9px;padding:7px 14px;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#acts button:first-child{background:rgba(217,168,104,.94);color:#23170a;font-weight:600}
+kbd{font:600 13px/1 inherit;background:rgba(0,0,0,.24);border-radius:5px;padding:3px 7px;margin-right:9px}
+#toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-14px);background:var(--glass);padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;max-width:min(88vw,520px);text-align:center}#toast.v{opacity:1;transform:translate(-50%,0)}
+.corner{position:absolute;top:14px;right:14px;display:flex;gap:8px;pointer-events:auto}.corner button,#bCr{background:var(--glass);border-radius:10px;min-height:44px;padding:0 16px}
+#bCr{position:absolute;right:14px;bottom:22px;display:none;pointer-events:auto}#bCr.a{background:var(--oak);color:#23170a}
+#joy{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);opacity:0}#joy.v{opacity:1}#knob{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.6)}
+.touch #toast{top:72px}.touch #bCr{display:block}.touch #acts{left:auto;right:14px;top:auto;bottom:80px;transform:none;align-items:flex-end}.touch #acts button{min-height:46px;padding:0 18px;max-width:62vw}
+.panel{position:fixed;inset:0;z-index:5;background:rgba(15,11,8,.62);display:grid;place-items:center;padding:16px;overflow:auto;touch-action:auto}
+.card{background:#211a13;border-radius:16px;padding:24px;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto}.card h2{margin:0 0 14px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px;margin-bottom:18px}.card button,.card select{background:#372b1f;border-radius:10px;min-height:46px;padding:0 14px;text-align:left;width:100%}.card button:hover{background:#4a3a29}.card .main{background:var(--oak);color:#23170a;font-weight:700;text-align:center}
+.card label{display:grid;gap:6px;margin-bottom:16px}dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;margin:0 0 18px}dt{font-weight:600;color:var(--oak)}dd{margin:0}
+#tryL{list-style:none;margin:0 0 18px;padding:0;columns:2 210px}#tryL li{padding:5px 0 5px 26px;position:relative;break-inside:avoid}#tryL li:before{content:"";position:absolute;left:2px;top:10px;width:13px;height:13px;border:2px solid var(--oak);border-radius:4px}#tryL .ok{opacity:.6}#tryL .ok:before{background:var(--oak)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="-1" aria-label="Трёхмерная квартира"></canvas>
+<div id="load"><h1>Наша квартира</h1><p>Походите по комнатам, откройте шкафы, погладьте кошку. Здесь почти всё можно взять в руки и положить обратно.</p><div id="track"><div id="bar"></div></div><div id="st" role="status">Загружаем</div><button id="go" type="button" hidden>Войти</button></div>
+<div id="ui"><div id="x"></div><div id="acts"></div><div id="toast" role="status"></div><div class="corner"><button id="bTry" type="button">Что попробовать <span id="tryN"></span></button><button id="bMenu" type="button">Меню</button></div><button id="bCr" type="button">Присесть</button><div id="joy"><div id="knob"></div></div></div>
+<div class="panel" id="menu" hidden><div class="card"><h2>Куда пойти</h2><div class="grid" id="rooms"></div><h2>Настройки</h2><div class="grid"><button id="bDay" type="button">Сделать день</button><button id="bThird" type="button">Вид со стороны</button><button id="bMute" type="button">Выключить звук</button><button id="bReset" type="button">Всё по местам</button><button id="bHelp" type="button">Управление</button></div><label>Качество графики<select id="qual"><option value="low">Быстро — для слабых телефонов</option><option value="med">Среднее</option><option value="high">Максимум — для компьютера</option></select></label><button class="main" type="button" data-close>Продолжить</button></div></div>
+<div class="panel" id="help" hidden><div class="card"><h2>Управление</h2><dl><dt>WASD, стрелки</dt><dd>идти, ехать, рулить</dd><dt>Мышь</dt><dd>смотреть</dd><dt>E, левая кнопка</dt><dd>главное действие: взять, открыть, положить</dd><dt>F, правая кнопка</dt><dd>второе действие</dd><dt>G</dt><dd>бросить</dd><dt>R</dt><dd>вернуть вещь на место</dd><dt>C, пробел, Shift</dt><dd>присесть, прыгнуть, бежать</dd><dt>V, T</dt><dd>вид со стороны, день или ночь</dd><dt>На телефоне</dt><dd>левая сторона — ходить, правая — смотреть, касание предмета — действие</dd></dl><button class="main" type="button" data-close>Понятно</button></div></div>
+<div class="panel" id="try" hidden><div class="card"><h2>Что попробовать</h2><ul id="tryL"></ul><button class="main" type="button" data-close>Продолжить</button></div></div>
+<script src="js/textures.js"></script><script src="js/gi.js"></script><script src="js/core.js"></script><script src="js/world.js"></script><script src="js/lib.js"></script><script src="js/scene1.js"></script><script src="js/scene2.js"></script><script src="js/shaders.js"></script><script src="js/render.js"></script><script src="js/physics.js"></script><script src="js/chars.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script>boot()</script>
+</body></html>
